@@ -75,7 +75,6 @@
       email: 'haidexht@gmail.com',
       facebook: 'https://www.facebook.com/profile.php?id=61596948334521'
     });
-    // Block any external/browser storage overrides on official contact info
     try {
       localStorage.removeItem('haidex_contact_info');
       sessionStorage.removeItem('haidex_contact_info');
@@ -172,7 +171,7 @@
     </div>
   </section>
 
-  <!-- 1st Section: Streaming & App Subscriptions with Profiles -->
+  <!-- 1st Section: Streaming & App Subscriptions with App Logos -->
   <section id="subscriptions" class="py-14 px-4 max-w-7xl mx-auto w-full">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
       <div>
@@ -232,7 +231,6 @@
       </button>
     </div>
 
-    <!-- Sell Form -->
     <form id="sell-form" onsubmit="handleSellSubmit(event)" class="hidden mb-8 p-5 rounded-2xl bg-cybercard cyber-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <input id="sell-title" type="text" required placeholder="Item Name (e.g. Gaming Account)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
       <input id="sell-price" type="number" required min="1" placeholder="Price in PKR (e.g. 2500)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
@@ -412,14 +410,66 @@
   </div>
 
   <script>
+    const APP_LOGOS = {
+      Netflix: `
+        <div class="w-12 h-12 rounded-xl bg-black border border-red-600/50 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none">
+            <path d="M6.5 4H10.2L14.3 15.6V4H17.5V20H13.9L9.7 8.3V20H6.5V4Z" fill="#E50914"/>
+          </svg>
+        </div>`,
+      'Amazon Prime Video': `
+        <div class="w-12 h-12 rounded-xl bg-[#0F171E] border border-sky-400/40 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none">
+            <path d="M4.5 14.5C8.5 17.5 15.5 17.5 19.5 14.5" stroke="#00A8E1" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M17.2 13.4L20.1 14.3L18.8 17" stroke="#00A8E1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="12" y="11" text-anchor="middle" fill="#FFFFFF" font-size="7" font-weight="800" font-family="Arial, sans-serif">prime</text>
+          </svg>
+        </div>`,
+      'YouTube Premium': `
+        <div class="w-12 h-12 rounded-xl bg-[#1A080C] border border-red-500/40 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none">
+            <rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#FF0033"/>
+            <polygon points="10.2,9 15.5,12 10.2,15" fill="#FFFFFF"/>
+          </svg>
+        </div>`,
+      Spotify: `
+        <div class="w-12 h-12 rounded-xl bg-[#091A10] border border-emerald-500/40 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none">
+            <circle cx="12" cy="12" r="9.5" fill="#1DB954"/>
+            <path d="M7.2 9.4C10.5 8.4 14.2 8.7 17.2 10.4" stroke="#060811" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8 12.4C10.7 11.6 13.7 11.9 16.1 13.3" stroke="#060811" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M8.8 15.2C10.9 14.6 13.1 14.8 14.9 15.9" stroke="#060811" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>`,
+      'Canva Pro': `
+        <div class="w-12 h-12 rounded-xl bg-[#10182E] border border-cyan-400/40 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none">
+            <defs>
+              <linearGradient id="canvaGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00C4CC"/>
+                <stop offset="100%" stop-color="#7D2AE8"/>
+              </linearGradient>
+            </defs>
+            <circle cx="12" cy="12" r="9.5" fill="url(#canvaGrad)"/>
+            <text x="12" y="15.2" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" font-family="Georgia, serif">C</text>
+          </svg>
+        </div>`,
+      NordVPN: `
+        <div class="w-12 h-12 rounded-xl bg-[#0B1736] border border-blue-400/40 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none">
+            <path d="M12 3.5L19.5 17.5H16.3L12 9.6L9.8 13.7H13.4L14.8 16.3H7.4L6.2 18.5L4.5 17.5L12 3.5Z" fill="#4687FF"/>
+          </svg>
+        </div>`
+    };
+
     const subscriptions = [
-      { id: 'nf-shared', app: 'Netflix', profileName: 'Netflix 4K Shared Profile', badgeColor: 'bg-red-600', initials: 'NF', type: 'Shared Profile • 1 Month', price: 450 },
-      { id: 'nf-private', app: 'Netflix', profileName: 'Netflix 4K Private Account', badgeColor: 'bg-red-700', initials: 'NF', type: 'Private Account • 1 Month', price: 1450 },
-      { id: 'pv-prof', app: 'Amazon Prime Video', profileName: 'Prime Video HD/4K Profile', badgeColor: 'bg-sky-600', initials: 'PV', type: 'Dedicated Profile • 1 Month', price: 350 },
-      { id: 'yt-prem', app: 'YouTube Premium', profileName: 'YouTube Premium + Music', badgeColor: 'bg-rose-600', initials: 'YT', type: 'Ad-Free Profile • 1 Month', price: 400 },
-      { id: 'sp-prof', app: 'Spotify', profileName: 'Spotify Individual Profile', badgeColor: 'bg-emerald-600', initials: 'SP', type: 'Ad-Free Audio • 1 Month', price: 350 },
-      { id: 'cv-pro', app: 'Canva Pro', profileName: 'Canva Pro Team Profile', badgeColor: 'bg-indigo-600', initials: 'CV', type: 'Pro Features • 1 Month', price: 250 },
-      { id: 'nv-prof', app: 'NordVPN', profileName: 'NordVPN Secure Profile', badgeColor: 'bg-blue-700', initials: 'NV', type: 'Fast VPN • 1 Month', price: 400 }
+      { id: 'nf-shared', app: 'Netflix', profileName: 'Netflix 4K Shared Profile', type: 'Shared Profile • 1 Month', price: 450 },
+      { id: 'nf-private', app: 'Netflix', profileName: 'Netflix 4K Private Account', type: 'Private Account • 1 Month', price: 1450 },
+      { id: 'pv-prof', app: 'Amazon Prime Video', profileName: 'Prime Video HD/4K Profile', type: 'Dedicated Profile • 1 Month', price: 350 },
+      { id: 'yt-prem', app: 'YouTube Premium', profileName: 'YouTube Premium + Music', type: 'Ad-Free Profile • 1 Month', price: 400 },
+      { id: 'sp-prof', app: 'Spotify', profileName: 'Spotify Individual Profile', type: 'Ad-Free Audio • 1 Month', price: 350 },
+      { id: 'cv-pro', app: 'Canva Pro', profileName: 'Canva Pro Team Profile', type: 'Pro Features • 1 Month', price: 250 },
+      { id: 'nv-prof', app: 'NordVPN', profileName: 'NordVPN Secure Profile', type: 'Fast VPN • 1 Month', price: 400 }
     ];
 
     const ucPackages = [
@@ -455,9 +505,7 @@
         <div class="p-5 rounded-2xl bg-cybercard cyber-border cyber-border-pink flex flex-col justify-between transition">
           <div>
             <div class="flex items-center gap-3 mb-4">
-              <div class="w-11 h-11 rounded-full ${item.badgeColor} flex items-center justify-center font-black text-white text-sm shrink-0">
-                ${item.initials}
-              </div>
+              ${APP_LOGOS[item.app] || ''}
               <div>
                 <div class="text-xs font-semibold text-cyan-300">${item.app}</div>
                 <h3 class="font-bold text-white text-base">${item.profileName}</h3>
