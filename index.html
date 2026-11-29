@@ -8,8 +8,6 @@
   <meta property="og:title" content="HAIDEX — Digital Subscriptions, PUBG UC &amp; Buy/Sell Hub" />
   <meta property="og:description" content="Instant PUBG UC, Streaming &amp; App Subscriptions, Online Buy &amp; Sell, and VIP Memberships. WhatsApp: +92 337 3313499 | Email: haidexht@gmail.com" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="haidex-profile.jpg" />
-  <link rel="icon" type="image/jpeg" href="haidex-profile.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -32,7 +30,6 @@
     "@context": "https://schema.org",
     "@type": "Store",
     "name": "HAIDEX",
-    "image": "haidex-profile.jpg",
     "telephone": "+923373313499",
     "email": "haidexht@gmail.com",
     "sameAs": [
@@ -68,7 +65,6 @@
     const HAIDEX_CONTACT = Object.freeze({
       ownerName: 'Haidex',
       role: 'Founder & Official Store Admin',
-      avatar: 'haidex-profile.jpg',
       whatsappDisplay: '+92 337 3313499',
       whatsappNumber: '923373313499',
       paymentNumber: '0337-3313499',
@@ -79,16 +75,6 @@
       localStorage.removeItem('haidex_contact_info');
       sessionStorage.removeItem('haidex_contact_info');
     } catch (e) {}
-
-    function handleProfileImgError(img) {
-      if (img.dataset.fallbackApplied) return;
-      img.dataset.fallbackApplied = '1';
-      if (img.src.endsWith('.jpg')) {
-        img.src = 'haidex-profile.jpeg';
-      } else {
-        img.style.display = 'none';
-      }
-    }
   </script>
 
   <!-- Top Navbar -->
@@ -96,12 +82,9 @@
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <a href="#" class="flex items-center gap-2.5">
-          <img
-            src="haidex-profile.jpg"
-            alt="Haidex Profile"
-            onerror="handleProfileImgError(this)"
-            class="w-9 h-9 rounded-full object-cover border border-cyan-400/60"
-          />
+          <span class="w-9 h-9 rounded-full bg-gradient-to-tr from-cyan-400 via-purple-500 to-pink-500 flex items-center justify-center font-black text-slate-950 text-base shadow-md shadow-cyan-500/30">
+            H
+          </span>
           <span class="text-2xl font-black tracking-wider neon-title">HAIDEX</span>
         </a>
 
@@ -151,24 +134,53 @@
     </div>
   </header>
 
-  <!-- Full-Screen Hero Banner with Profile Pic -->
-  <section class="relative w-full min-h-[82vh] sm:min-h-[88vh] overflow-hidden flex items-center justify-center bg-gradient-to-br from-[#091024] via-[#130b29] to-[#060811] border-b border-slate-800/80">
-    <img
-      src="haidex-profile.jpg"
-      alt="Haidex Full Screen Profile"
-      onerror="handleProfileImgError(this)"
-      class="absolute inset-0 w-full h-full object-cover object-center"
-    />
-    <div class="absolute inset-0 bg-gradient-to-b from-[#060811]/70 via-[#060811]/55 to-[#060811]/95"></div>
+  <!-- Full-Screen Neon Haidex Profile Banner -->
+  <section class="relative w-full min-h-[85vh] overflow-hidden flex items-center justify-center bg-[#050711] border-b border-slate-800/80">
+    <!-- Full-Screen Cyber Neon Ring & Grid Backdrop -->
+    <svg class="absolute inset-0 w-full h-full object-cover opacity-80 pointer-events-none" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <defs>
+        <radialGradient id="bgGlow" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.85" />
+          <stop offset="55%" stop-color="#0b1024" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#050711" stop-opacity="1" />
+        </radialGradient>
+        <linearGradient id="ringCyanPink" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#22d3ee" />
+          <stop offset="50%" stop-color="#a855f7" />
+          <stop offset="100%" stop-color="#ec4899" />
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#bgGlow)" />
+      <g stroke="#22d3ee" stroke-opacity="0.12" stroke-width="1">
+        <line x1="0" y1="150" x2="1440" y2="150" />
+        <line x1="0" y1="300" x2="1440" y2="300" />
+        <line x1="0" y1="450" x2="1440" y2="450" />
+        <line x1="0" y1="600" x2="1440" y2="600" />
+        <line x1="0" y1="750" x2="1440" y2="750" />
+        <line x1="240" y1="0" x2="240" y2="900" />
+        <line x1="480" y1="0" x2="480" y2="900" />
+        <line x1="720" y1="0" x2="720" y2="900" />
+        <line x1="960" y1="0" x2="960" y2="900" />
+        <line x1="1200" y1="0" x2="1200" y2="900" />
+      </g>
+      <circle cx="720" cy="450" r="320" stroke="url(#ringCyanPink)" stroke-width="3" stroke-dasharray="18 10" opacity="0.65" />
+      <circle cx="720" cy="450" r="260" stroke="#22d3ee" stroke-width="2" opacity="0.45" />
+      <circle cx="720" cy="450" r="205" stroke="#ec4899" stroke-width="2" opacity="0.45" />
+      <line x1="120" y1="450" x2="450" y2="450" stroke="#22d3ee" stroke-width="2" opacity="0.4" />
+      <line x1="990" y1="450" x2="1320" y2="450" stroke="#ec4899" stroke-width="2" opacity="0.4" />
+    </svg>
 
     <div class="relative z-10 max-w-5xl mx-auto px-4 py-16 text-center flex flex-col items-center">
-      <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 mb-4 backdrop-blur-sm">
+      <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 mb-5 backdrop-blur-sm">
         Official Haidex Digital Hub • EasyPaisa • JazzCash • SadaPay • Bank Transfer
       </span>
-      <h1 class="text-4xl sm:text-6xl font-black tracking-tight mb-4 drop-shadow">
-        <span class="neon-title">HAIDEX</span> Digital &amp; Gaming Store
+      <h1 class="text-5xl sm:text-7xl font-black tracking-tight mb-4 drop-shadow-lg">
+        <span class="neon-title">HAIDEX</span>
       </h1>
-      <p class="text-slate-200 max-w-2xl mx-auto text-sm sm:text-base mb-8 drop-shadow">
+      <p class="text-lg sm:text-2xl font-bold text-white mb-3">
+        Digital Subscriptions, PUBG UC &amp; Buy/Sell Hub
+      </p>
+      <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base mb-8">
         Streaming &amp; App Subscriptions, PUBG Mobile UC Top-Up, Online Buy &amp; Sell Marketplace, aur VIP Memberships — sab aik jagah fast aur trusted service ke sath.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-3">
@@ -323,12 +335,9 @@
     </div>
 
     <div class="p-6 sm:p-8 rounded-2xl bg-cybercard cyber-border flex flex-col md:flex-row items-center gap-6">
-      <img
-        src="haidex-profile.jpg"
-        alt="Haidex Profile Avatar"
-        onerror="handleProfileImgError(this)"
-        class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover border-2 border-pink-500/60 shrink-0"
-      />
+      <div class="w-24 h-24 rounded-2xl bg-gradient-to-tr from-cyan-400 via-purple-600 to-pink-500 flex items-center justify-center font-black text-white text-3xl shrink-0 shadow-lg shadow-pink-500/20">
+        H
+      </div>
       <div class="text-center md:text-left space-y-2">
         <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-pink-500/15 text-pink-300 border border-pink-500/30">
           Verified Official Profile
