@@ -79,6 +79,16 @@
       localStorage.removeItem('haidex_contact_info');
       sessionStorage.removeItem('haidex_contact_info');
     } catch (e) {}
+
+    function handleProfileImgError(img) {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = '1';
+      if (img.src.endsWith('.jpg')) {
+        img.src = 'haidex-profile.jpeg';
+      } else {
+        img.style.display = 'none';
+      }
+    }
   </script>
 
   <!-- Top Navbar -->
@@ -89,6 +99,7 @@
           <img
             src="haidex-profile.jpg"
             alt="Haidex Profile"
+            onerror="handleProfileImgError(this)"
             class="w-9 h-9 rounded-full object-cover border border-cyan-400/60"
           />
           <span class="text-2xl font-black tracking-wider neon-title">HAIDEX</span>
@@ -141,13 +152,14 @@
   </header>
 
   <!-- Full-Screen Hero Banner with Profile Pic -->
-  <section class="relative w-full min-h-[78vh] sm:min-h-[85vh] overflow-hidden flex items-center justify-center border-b border-slate-800/80">
+  <section class="relative w-full min-h-[82vh] sm:min-h-[88vh] overflow-hidden flex items-center justify-center bg-gradient-to-br from-[#091024] via-[#130b29] to-[#060811] border-b border-slate-800/80">
     <img
       src="haidex-profile.jpg"
       alt="Haidex Full Screen Profile"
+      onerror="handleProfileImgError(this)"
       class="absolute inset-0 w-full h-full object-cover object-center"
     />
-    <div class="absolute inset-0 bg-gradient-to-b from-[#060811]/75 via-[#060811]/65 to-[#060811]/95"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#060811]/70 via-[#060811]/55 to-[#060811]/95"></div>
 
     <div class="relative z-10 max-w-5xl mx-auto px-4 py-16 text-center flex flex-col items-center">
       <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 mb-4 backdrop-blur-sm">
@@ -314,6 +326,7 @@
       <img
         src="haidex-profile.jpg"
         alt="Haidex Profile Avatar"
+        onerror="handleProfileImgError(this)"
         class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover border-2 border-pink-500/60 shrink-0"
       />
       <div class="text-center md:text-left space-y-2">
