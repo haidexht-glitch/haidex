@@ -40,22 +40,86 @@
   <style>
     body {
       background-color: #050711;
-      background-image:
-        linear-gradient(to right, rgba(168, 85, 247, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
-      background-size: 36px 36px;
       color: #f8fafc;
       font-family: Inter, system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
     }
+
+    /* Animated Digital Cyber Grid */
+    .cyber-grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(to right, rgba(168, 85, 247, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+      background-size: 38px 38px;
+      animation: gridDrift 18s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes gridDrift {
+      0% { background-position: 0px 0px, 0px 0px; }
+      100% { background-position: 38px 38px, 38px 38px; }
+    }
+
+    /* Floating Neon Ambient Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(95px);
+      z-index: -1;
+      opacity: 0.24;
+      pointer-events: none;
+      animation: orbFloat 10s ease-in-out infinite alternate;
+    }
+    .orb-purple {
+      width: 340px;
+      height: 340px;
+      top: 8%;
+      left: -80px;
+      background: #9333ea;
+    }
+    .orb-cyan {
+      width: 320px;
+      height: 320px;
+      bottom: 10%;
+      right: -80px;
+      background: #06b6d4;
+      animation-delay: 2s;
+    }
+    @keyframes orbFloat {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-28px) scale(1.08); }
+    }
+
+    /* Live Ticker Marquee */
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 26s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
     .neon-title {
       background: linear-gradient(90deg, #22d3ee 0%, #c084fc 50%, #f472b6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
+    /* Digital Card with Purple Light Glow + Mouse Spotlight */
     .cyber-box {
+      --mx: 50%;
+      --my: 50%;
       position: relative;
-      background-color: #0c1124;
-      border: 1px solid rgba(168, 85, 247, 0.25);
+      background-color: rgba(12, 17, 36, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.28);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .cyber-box::before {
@@ -63,24 +127,52 @@
       position: absolute;
       inset: -4px;
       border-radius: 18px;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.58) 0%, rgba(139, 92, 246, 0.22) 55%, transparent 78%);
-      filter: blur(14px);
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.62) 0%, rgba(139, 92, 246, 0.24) 55%, transparent 78%);
+      filter: blur(15px);
       opacity: 0;
       z-index: -1;
       transition: opacity 0.28s ease;
       pointer-events: none;
     }
+    .cyber-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(240px circle at var(--mx) var(--my), rgba(192, 132, 252, 0.16), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
     .cyber-box:hover {
       transform: translateY(-3px);
-      border-color: rgba(192, 132, 252, 0.85);
-      box-shadow: 0 0 28px rgba(168, 85, 247, 0.45), 0 0 12px rgba(34, 211, 238, 0.15);
+      border-color: rgba(192, 132, 252, 0.9);
+      box-shadow: 0 0 30px rgba(168, 85, 247, 0.46), 0 0 12px rgba(34, 211, 238, 0.16);
     }
-    .cyber-box:hover::before {
+    .cyber-box:hover::before,
+    .cyber-box:hover::after {
       opacity: 1;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+  <div class="cyber-grid-bg"></div>
+  <div class="ambient-orb orb-purple"></div>
+  <div class="ambient-orb orb-cyan"></div>
+
+  <!-- Live Digital Status Ticker -->
+  <div class="w-full bg-gradient-to-r from-purple-950/90 via-[#0b1026] to-purple-950/90 border-b border-purple-500/30 py-1.5 overflow-hidden text-[11px] sm:text-xs font-semibold text-purple-200">
+    <div class="ticker-track">
+      <span class="mx-6">⚡ HAIDEX DIGITAL HUB LIVE</span>
+      <span class="mx-6 text-cyan-300">• INSTANT DELIVERY ON SUBSCRIPTIONS &amp; PUBG UC</span>
+      <span class="mx-6 text-pink-300">• EASYPAISA • JAZZCASH • SADAPAY • BANK TRANSFER</span>
+      <span class="mx-6 text-emerald-300">• 24/7 WHATSAPP &amp; GMAIL SUPPORT (+92 337 3313499)</span>
+      <span class="mx-6">⚡ HAIDEX DIGITAL HUB LIVE</span>
+      <span class="mx-6 text-cyan-300">• INSTANT DELIVERY ON SUBSCRIPTIONS &amp; PUBG UC</span>
+      <span class="mx-6 text-pink-300">• EASYPAISA • JAZZCASH • SADAPAY • BANK TRANSFER</span>
+      <span class="mx-6 text-emerald-300">• 24/7 WHATSAPP &amp; GMAIL SUPPORT (+92 337 3313499)</span>
+    </div>
+  </div>
 
   <!-- Strictly Locked Official Contact Constants -->
   <script>
@@ -157,7 +249,7 @@
   <section class="relative overflow-hidden py-12 sm:py-16 px-4 border-b border-purple-500/20">
     <div class="max-w-5xl mx-auto text-center flex flex-col items-center">
       <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-purple-500/15 text-purple-200 border border-purple-400/40 mb-4">
-        haidex.co
+        Digital Hub • EasyPaisa • JazzCash • SadaPay • Bank Transfer
       </span>
 
       <!-- Haidex Neon Cyber Headline Artwork -->
@@ -191,7 +283,6 @@
             </filter>
           </defs>
 
-          <!-- Outer Cyber Tech Brackets & Rays -->
           <g opacity="0.7" filter="url(#cyberGlow)">
             <path d="M120 110 H230 L265 80 H535 L570 110 H680" stroke="#22d3ee" stroke-width="2.5" fill="none" />
             <path d="M120 330 H230 L265 360 H535 L570 330 H680" stroke="#ec4899" stroke-width="2.5" fill="none" />
@@ -203,11 +294,9 @@
             <circle cx="630" cy="310" r="2.5" fill="#22d3ee" />
           </g>
 
-          <!-- Center Glowing Neon Ring -->
           <circle cx="400" cy="220" r="142" stroke="url(#neonRingGrad)" stroke-width="6" fill="rgba(12, 17, 36, 0.55)" filter="url(#cyberGlow)" />
           <circle cx="400" cy="220" r="154" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="14 10" fill="none" opacity="0.55" />
 
-          <!-- Tilted Metallic Neon Haidex Headline -->
           <g transform="translate(400, 224) rotate(-8) skewX(-10)" filter="url(#cyberGlow)">
             <text
               x="0"
@@ -241,16 +330,18 @@
             >
               Haidex
             </text>
-            <!-- Bottom Neon Slash Accent -->
             <line x1="-185" y1="42" x2="195" y2="34" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" />
             <line x1="-120" y1="50" x2="165" y2="44" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round" />
           </g>
         </svg>
       </div>
 
-      <h1 class="text-2xl sm:text-4xl font-black tracking-tight mb-3">
+      <h1 class="text-2xl sm:text-4xl font-black tracking-tight mb-2">
         <span class="neon-title">HAIDEX</span> Digital &amp; Gaming Store
       </h1>
+      <p id="dynamic-tagline" class="text-sm sm:text-base font-semibold text-cyan-300 mb-3 min-h-[24px]">
+        Streaming Subscriptions • PUBG UC • Buy/Sell • VIP Hub
+      </p>
       <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base mb-8">
         Streaming &amp; App Subscriptions, PUBG Mobile UC Top-Up, Online Buy &amp; Sell Marketplace, aur VIP Memberships — sab aik jagah fast aur trusted service ke sath.
       </p>
@@ -268,22 +359,33 @@
     </div>
   </section>
 
-  <!-- 1st Section: Streaming & App Subscriptions with App Logos -->
+  <!-- 1st Section: Streaming & App Subscriptions with Search, Filters & App Logos -->
   <section id="subscriptions" class="py-14 px-4 max-w-7xl mx-auto w-full">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
       <div>
         <p class="text-xs uppercase tracking-widest text-pink-400 font-bold mb-1">01 • Streaming &amp; App Subscriptions</p>
         <h2 class="text-2xl sm:text-3xl font-black text-white">App Profiles &amp; Subscriptions</h2>
         <p class="text-slate-400 text-sm mt-1">Netflix, Amazon Prime Video, YouTube Premium, Spotify, Canva Pro, aur NordVPN profiles.</p>
       </div>
-      <div class="flex flex-wrap gap-2" id="sub-filters">
-        <button data-filter="All" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950">All</button>
-        <button data-filter="Netflix" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">Netflix</button>
-        <button data-filter="Amazon Prime Video" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">Prime Video</button>
-        <button data-filter="YouTube Premium" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">YouTube</button>
-        <button data-filter="Spotify" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">Spotify</button>
-        <button data-filter="Canva Pro" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">Canva Pro</button>
-        <button data-filter="NordVPN" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">NordVPN</button>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <input
+          id="sub-search"
+          type="text"
+          oninput="renderSubscriptions()"
+          placeholder="Search app or plan (e.g. Netflix, Canva)..."
+          class="px-3.5 py-2 rounded-xl bg-slate-900/90 border border-purple-500/40 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400"
+        />
+
+        <div class="flex flex-wrap gap-1.5" id="sub-filters">
+          <button data-filter="All" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950">All</button>
+          <button data-filter="Netflix" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">Netflix</button>
+          <button data-filter="Amazon Prime Video" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">Prime Video</button>
+          <button data-filter="YouTube Premium" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">YouTube</button>
+          <button data-filter="Spotify" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">Spotify</button>
+          <button data-filter="Canva Pro" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">Canva Pro</button>
+          <button data-filter="NordVPN" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">NordVPN</button>
+        </div>
       </div>
     </div>
 
@@ -464,6 +566,17 @@
     </div>
   </footer>
 
+  <!-- Floating Quick WhatsApp Button -->
+  <a
+    href="https://wa.me/923373313499"
+    target="_blank"
+    rel="noopener noreferrer"
+    title="Instant WhatsApp Support"
+    class="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-full font-bold text-xs sm:text-sm bg-emerald-500 text-slate-950 shadow-[0_0_25px_rgba(16,185,129,0.55)] hover:scale-105 transition"
+  >
+    ⚡ WhatsApp Help
+  </a>
+
   <!-- Cart Drawer -->
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex justify-end">
     <div class="w-full max-w-md bg-cybercard h-full border-l border-purple-500/35 p-5 flex flex-col justify-between overflow-y-auto">
@@ -474,6 +587,21 @@
         </div>
 
         <div id="cart-items" class="my-4 space-y-3 text-sm"></div>
+
+        <!-- Digital Order Receipt Preview -->
+        <div id="order-receipt-box" class="hidden mt-4 p-4 rounded-xl bg-slate-950/90 border border-purple-500/40 text-xs space-y-1.5">
+          <div class="flex items-center justify-between font-bold text-cyan-300">
+            <span>DIGITAL ORDER RECEIPT</span>
+            <span id="receipt-id">#HDX-0000</span>
+          </div>
+          <div id="receipt-details" class="text-slate-300 whitespace-pre-line"></div>
+          <button
+            id="confirm-wa-send-btn"
+            class="mt-2 w-full py-2 rounded-lg font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition"
+          >
+            Send Receipt to WhatsApp Now →
+          </button>
+        </div>
       </div>
 
       <div class="pt-4 border-t border-slate-800 space-y-3">
@@ -492,8 +620,8 @@
           </select>
         </div>
 
-        <button onclick="checkoutWhatsApp()" class="w-full py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950">
-          Order via WhatsApp (+92 337 3313499)
+        <button onclick="generateOrderReceipt()" class="w-full py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-400 text-slate-950">
+          Generate Digital Receipt &amp; Order
         </button>
       </div>
     </div>
@@ -577,6 +705,28 @@
     let cart = [];
     let activeFilter = 'All';
 
+    // Rotate Digital Tagline
+    const taglines = [
+      '⚡ Instant Digital Delivery • Trusted Service',
+      '🎮 PUBG UC Top-Up • Streaming & App Profiles',
+      '💎 VIP Memberships • EasyPaisa & JazzCash Ready'
+    ];
+    let taglineIdx = 0;
+    setInterval(() => {
+      taglineIdx = (taglineIdx + 1) % taglines.length;
+      const el = document.getElementById('dynamic-tagline');
+      if (el) el.textContent = taglines[taglineIdx];
+    }, 3200);
+
+    // Mouse Spotlight Tracker on Cyber Boxes
+    document.addEventListener('pointermove', (e) => {
+      const box = e.target.closest('.cyber-box');
+      if (!box) return;
+      const rect = box.getBoundingClientRect();
+      box.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      box.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+
     function enforceLockedContact() {
       const contactSection = document.getElementById('contact');
       if (!contactSection) return;
@@ -587,9 +737,21 @@
 
     function renderSubscriptions() {
       const grid = document.getElementById('subscriptions-grid');
-      const filtered = activeFilter === 'All'
-        ? subscriptions
-        : subscriptions.filter(item => item.app === activeFilter);
+      const searchVal = (document.getElementById('sub-search')?.value || '').trim().toLowerCase();
+
+      const filtered = subscriptions.filter(item => {
+        const matchesFilter = activeFilter === 'All' || item.app === activeFilter;
+        const matchesSearch = !searchVal ||
+          item.app.toLowerCase().includes(searchVal) ||
+          item.profileName.toLowerCase().includes(searchVal) ||
+          item.type.toLowerCase().includes(searchVal);
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full p-6 rounded-2xl cyber-box text-center text-slate-400 text-sm">Koi matching subscription nahi mila.</div>`;
+        return;
+      }
 
       grid.innerHTML = filtered.map(item => `
         <div class="p-5 rounded-2xl cyber-box flex flex-col justify-between">
@@ -700,12 +862,14 @@
       } else {
         cart.push({ ...product, qty: 1 });
       }
+      document.getElementById('order-receipt-box').classList.add('hidden');
       updateCartUI();
       toggleCart(true);
     }
 
     function removeFromCart(id) {
       cart = cart.filter(c => c.id !== id);
+      document.getElementById('order-receipt-box').classList.add('hidden');
       updateCartUI();
     }
 
@@ -742,7 +906,7 @@
       else drawer.classList.add('hidden');
     }
 
-    function checkoutWhatsApp() {
+    function generateOrderReceipt() {
       if (cart.length === 0) {
         alert('Pehle cart mein koi item add karein.');
         return;
@@ -750,17 +914,27 @@
       const method = document.getElementById('payment-method').value;
       const lines = cart.map(i => `• ${i.name} (${i.meta}) x${i.qty} = Rs. ${(i.price * i.qty).toLocaleString()}`);
       const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const orderId = `#HDX-${Math.floor(1000 + Math.random() * 9000)}`;
 
       const msg = [
-        `*HAIDEX NEW ORDER*`,
+        `*HAIDEX ORDER ${orderId}*`,
         ...lines,
         `*Total:* Rs. ${total.toLocaleString()}`,
         `*Payment Method:* ${method} (${HAIDEX_CONTACT.paymentNumber})`,
         `*Facebook:* ${HAIDEX_CONTACT.facebook}`
       ].join('\n');
 
-      const url = `https://wa.me/${HAIDEX_CONTACT.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      const receiptBox = document.getElementById('order-receipt-box');
+      document.getElementById('receipt-id').textContent = orderId;
+      document.getElementById('receipt-details').textContent =
+        `${lines.join('\n')}\nTotal: Rs. ${total.toLocaleString()}\nPay To: ${method} (${HAIDEX_CONTACT.paymentNumber})`;
+
+      document.getElementById('confirm-wa-send-btn').onclick = () => {
+        const url = `https://wa.me/${HAIDEX_CONTACT.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      };
+
+      receiptBox.classList.remove('hidden');
     }
 
     enforceLockedContact();
